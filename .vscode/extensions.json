@@ -1,0 +1,13 @@
+{
+  "recommendations": [
+    "zhuangtongfa.material-theme",
+    "pkief.material-icon-theme",
+    "usernamehw.errorlens",
+    "esbenp.prettier-vscode",
+    "dbaeumer.vscode-eslint",
+    "htmlhint.vscode-htmlhint",
+    "stylelint.vscode-stylelint",
+    "streetsidesoftware.code-spell-checker",
+    "ritwickdey.liveserver"
+  ]
+}
