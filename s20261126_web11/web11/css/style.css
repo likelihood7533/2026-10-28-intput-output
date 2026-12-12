@@ -1,0 +1,131 @@
+* {
+    box-sizing: border-box;
+    overflow: hidden;
+}
+
+/* heafer */
+.header {
+    width: 1024px;
+    height: 65px;
+    /* background-color: lightblue; */
+    border: 1px solid black;
+    margin: auto;
+    border-bottom: 0px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* container */
+.container {
+    width: 1024px;
+    height: calc(768px - 65px - 20px);
+    /* background-color: lightpink; */
+    margin: auto;
+    display: flex;
+    border: 1px solid black;
+    border: 0px;
+    
+}
+
+.container>.container-left {
+    width: 215px;
+    /* background-color: lightcoral; */
+    border: 1px solid black;
+    border: 0px;
+    
+}
+
+.container-left>.left-top {
+    height: calc(100% - 25px);
+    /* background-color: rgb(189, 115, 152); */
+    border: 1px solid black;
+    border-right: 0px;
+    border-bottom: 0px;
+}
+.menu-title{
+    font-family: '標楷體';
+    font-size: 24px;
+    color: #FF00FF;
+    text-align: center;
+    border-bottom: 1px solid black;
+    width: 50%;
+    margin: auto;
+}
+
+.menu-container{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+}
+.menu{
+    width: 200px;
+    height: 35px;
+    background-color: lightblue;
+    background-image: url(../images/menu1.png);
+    border-radius: 10px;
+    text-align: center;
+    margin-top: 20px;
+    padding-top: 6px;
+    font-family: '標楷體';
+    color: #000;
+    font-weight: 500;
+}
+.menu:hover{
+    background-image: url(../images/menu2.png);
+}
+.container-left>.left-bottom {
+    height: 25px;
+    /* background-color: rgb(189, 175, 115); */
+    border: 1px solid black;
+    border-right: 0px;
+    border-bottom: 0px;
+}
+.update {
+    font-family: '標楷體';
+    text-align: center;
+    font-size: 16px;
+    color: #000000;
+}
+.container>.container-right {
+    /* 小心 不是 770px */
+    width: calc(100% - 215px);
+    /* background-color: darkred; */
+    border: 1px solid black;
+    border: 0px;
+}
+.container-right>.right-top {
+    height: 29px;
+    /* background-color: rgb(115, 189, 158); */
+    border: 1px solid black;
+   
+}
+
+.container-right>.right-bottom {
+    height: calc(100% - 29px);
+    /* background-color: rgb(115, 135, 189); */
+    border: 1px solid black;
+    border-top: 0px;
+    border-bottom: 0px;
+}
+
+/* footer */
+.footer {
+    width: 1024px;
+    height: 20px;
+    /* background-color: lightyellow; */
+    margin: auto;
+    border: 1px solid black;
+    
+}
+marquee{
+    font-size: 24px;
+    color: #000ff0;
+    font-family: "標楷體";
+}
+iframe{
+    width: 100%;
+    height: 100%;
+}

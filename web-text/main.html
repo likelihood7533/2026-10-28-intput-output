@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+</head>
+<style>
+  body {
+    background-image: url(./images/0101.jpg);
+  }
+
+  /* 錯誤：原本沒有寫置中設定，所以圖片靠左；加上 text-align: center 讓圖片和文字置中 */
+  .container {
+    text-align: center;
+  }
+
+  .container>p {
+    font-family: '標楷體';
+    font-size: 24px;
+    font-weight: bold;
+    font-style: italic;
+    color: #0000FF;
+  }
+</style>
+
+<body>
+  <!-- 錯誤：原本寫 <class="container">，少了 div，瀏覽器不認得，所以 .container>p 的文字樣式都沒套用 -->
+  <div class="container">
+    <img src="./images/0104.jpg" alt="科技高中校長" width="250" height="250">
+    <br><br>
+    <p>嗨！歡迎加入國立科技高中。<br>
+      參加社團不僅可以豐富自己的人生、寬闊自己的視野，<br>
+      也能砥礪技能、磨練人際、培養第二專長。<br>
+      選擇一項您喜歡的社團，積極的參與和投入，<br>
+      您會獲得一陣陣的驚喜！</p>
+    </div>
+
+</body>
+
+</html>

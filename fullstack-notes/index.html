@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>全端網頁筆記</title>
+<meta name="claude:search" content="全端網頁課程的筆記主頁，整理 HTML、CSS、JavaScript、PHP、MySQL、投票系統專案、丙級期中考和乙級證照的上課筆記，附學習路線。可以看考試倒數、課程時間軸、依上課日期排列的筆記、各科進度、還沒搞懂的筆記、錯誤筆記和每日練習，點進去閱讀每篇筆記。外觀是左側科目選單、藍色到粉紅漸層的標題和白色圓角卡片，類似 Obsidian 或 Notion 的個人知識庫主頁。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Nunito:wght@600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday study notebook, calm and tidy
+   IDEA a personal notes dashboard like a well-kept Obsidian homepage
+   PICTURE the dashboard itself: progress bars per subject and the list of notes still to understand
+   COLOUR soft paper grey ground, sidebar blue #5b8ac2, blue-to-pink sky header, white cards, pink accent #f2a7bb
+   TYPE Nunito for latin headings + Noto Sans TC
+   LAYOUT sidebar + main grid of cards on laptop; top nav strip and one column on phone */
+:root{color-scheme:light dark;--bg:light-dark(#eef1f5,#161b22);--card:light-dark(#ffffff,#202733);--ink:light-dark(#2b3440,#e3e8ef);--mute:light-dark(#7b8796,#93a0b0);--line:light-dark(#e7ebf0,#2e3744);--blue:light-dark(#4f7fb8,#8db5e6);--side:light-dark(#5b8ac2,#1d2c40);--pink:#f2a7bb;--soft:light-dark(#eaf1f9,#263447);--code:light-dark(#f5f7fa,#171d26)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Nunito","Noto Sans TC",system-ui,sans-serif;overflow-x:clip}
+a{color:var(--blue)}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.doc img{max-width:100%;height:auto;display:block;border-radius:10px;margin:8px 0;background:#fbfaf7}
+</style>
+<script src="notes-data.js"></script>
+</head>
+<body>
+<style>
+.app{display:grid;grid-template-columns:220px minmax(0,1fr);min-height:100%}
+.side{background:var(--side);color:#fff;padding:28px 18px;position:sticky;top:0;height:100vh;overflow:auto;display:flex;flex-direction:column;gap:4px}
+.brand{font-weight:700;font-size:20px;margin:0 8px 18px;display:flex;align-items:center;gap:10px}
+.brand svg{flex:none}
+.grp{font-size:13px;opacity:.75;margin:14px 10px 4px}
+.nav{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;padding:9px 12px;border-radius:10px;font-size:15px;min-height:40px}
+.nav:hover{background:rgba(255,255,255,.12)}
+.nav.on{background:rgba(255,255,255,.22);font-weight:700}
+.nav i{width:9px;height:9px;border-radius:50%;flex:none;background:var(--c,#fff)}
+.nav b{margin-left:auto;font-weight:500;font-size:13px;opacity:.8}
+.search{margin:4px 0 10px;width:100%;border:0;border-radius:10px;padding:10px 12px;font-size:16px;background:rgba(255,255,255,.18);color:#fff}
+.search::placeholder{color:rgba(255,255,255,.75)}
+.upd{margin-top:auto;font-size:13px;opacity:.75;padding:12px 10px 0}
+main{padding:24px clamp(16px,3vw,36px) 48px;max-width:1240px;width:100%}
+@media(max-width:800px){.app{grid-template-columns:1fr}.side{position:static;height:auto;display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:10px 12px;padding:12px 14px 10px;overflow:visible}.brand{margin:0;font-size:17px}.search{width:100%;margin:0;padding:8px 12px}#navlist{grid-column:1/-1;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:0 -14px;padding:0 14px 2px}#navlist::-webkit-scrollbar{display:none}#navlist .nav{flex:none;white-space:nowrap;padding:6px 12px;min-height:36px;background:rgba(255,255,255,.1)}#navlist .nav.on{background:rgba(255,255,255,.28)}.grp,.upd{display:none}main{padding:16px 12px 40px}}
+</style>
+<div class="app">
+<nav class="side" id="side">
+ <div class="brand"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><path d="M4 14 15 5l11 9v11a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1z" fill="#fff"/><path d="M9 18h3v3H9zm9-1h4M18 20h3" stroke="#5b8ac2" stroke-width="1.6" fill="#5b8ac2"/></svg>全端筆記</div>
+ <input class="search" id="q" type="search" placeholder="搜尋筆記" aria-label="搜尋筆記">
+ <div id="navlist"></div>
+ <div class="upd" id="upd"></div>
+</nav>
+<main id="main"><p style="color:var(--mute)">筆記載入中…</p></main>
+</div>
+<style>
+.hero{border-radius:20px;padding:28px 30px 34px;color:#fff;background:linear-gradient(180deg,#4f7fb8 0%,#8fb1da 62%,#f6cdd8 100%);margin-bottom:18px;position:relative;overflow:hidden}
+.hero h1{margin:0;font-size:clamp(28px,4vw,36px);line-height:1.15;letter-spacing:.02em}
+.hero p{margin:6px 0 14px;opacity:.92;font-size:15px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{background:rgba(255,255,255,.94);color:#4a5a6e;border-radius:999px;padding:5px 14px;font-size:14px;text-decoration:none;display:inline-flex;align-items:center;gap:7px}
+.chip i{width:8px;height:8px;border-radius:50%;background:var(--c)}
+.grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:18px}
+.card{background:var(--card);border-radius:18px;padding:20px 22px;box-shadow:0 1px 3px rgba(30,50,80,.06)}
+.card h2{margin:0 0 10px;font-size:19px;color:var(--blue);font-weight:700;letter-spacing:.02em}
+.w2{grid-column:span 2}.w3{grid-column:span 3}.w4{grid-column:span 4}
+@media(max-width:1000px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.w2,.w3{grid-column:span 1}.w4{grid-column:span 2}}
+@media(max-width:600px){.grid{grid-template-columns:1fr}.w2,.w3,.w4{grid-column:span 1}.hero{padding:22px 20px 26px}}
+.row{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line);text-decoration:none;color:inherit}
+.row:last-child{border-bottom:0}
+.row:hover .t{color:var(--blue)}
+.tag{font-size:13px;padding:2px 10px;border-radius:999px;background:var(--soft);color:var(--blue);white-space:nowrap}
+.st{font-size:13px;padding:2px 10px;border-radius:999px;white-space:nowrap;display:inline-flex;align-items:center;gap:5px}
+.st::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+.s0{background:light-dark(#fde8ee,#45242f);color:light-dark(#c4486b,#f2a7bb)}
+.s1{background:light-dark(#fdf3d8,#3f3520);color:light-dark(#a87b12,#f0cf7a)}
+.s2{background:light-dark(#e3f4e7,#1f3a2a);color:light-dark(#2f8a4c,#8fd6a6)}
+.t{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bar{display:grid;grid-template-columns:5.5em minmax(0,1fr) 3.2em;gap:10px;align-items:center;padding:7px 0;font-size:15px;text-decoration:none;color:inherit}
+.track{height:12px;border-radius:99px;background:var(--soft);overflow:hidden;display:flex}
+.track span{display:block;height:100%}
+.bar small{text-align:right;color:var(--mute);font-size:13px;white-space:nowrap}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--mute);margin-top:8px}
+.legend i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px}
+.task{display:flex;gap:10px;align-items:flex-start;padding:7px 0;font-size:15px;cursor:pointer}
+.task input{width:18px;height:18px;margin-top:3px;accent-color:var(--blue);flex:none}
+.task.done span{color:var(--mute);text-decoration:line-through}
+.mini{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px solid var(--line);font-size:15px;text-decoration:none;color:inherit}
+.mini:last-child{border-bottom:0}
+.mini em{font-style:normal;color:var(--mute);font-size:13px;white-space:nowrap}
+.pills{display:flex;flex-direction:column;align-items:center;gap:9px;padding-top:4px}
+.pills a{min-width:140px;text-align:center;border:1px solid var(--line);border-radius:999px;padding:4px 14px;font-size:14px;color:var(--ink);text-decoration:none}
+.pills a:hover{border-color:var(--blue);color:var(--blue)}
+.how ol{margin:0;padding-left:1.3em;font-size:15px}
+.how li{margin:4px 0}
+.how q{background:var(--soft);padding:1px 8px;border-radius:6px;quotes:none;color:var(--blue)}
+.empty{color:var(--mute);font-size:15px;padding:8px 0}
+.mon{font-size:20px;color:var(--blue);margin:26px 0 12px}
+.mon:first-of-type{margin-top:6px}
+.day{margin-bottom:14px}
+.day h3{margin:0 0 4px;font-size:17px;display:flex;gap:10px;align-items:baseline}
+.day h3 small{font-size:13px;font-weight:500;color:var(--mute)}
+.sortbtn{margin-left:10px;border:1px solid var(--line);background:var(--card);color:var(--blue);border-radius:999px;padding:3px 12px;font-size:14px;min-height:32px}
+.ms{display:grid;grid-template-columns:4.2em minmax(0,1fr);gap:4px 12px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line);text-decoration:none;color:inherit}
+.ms:last-child{border-bottom:0}
+.ms b{font-size:28px;line-height:1;color:var(--blue);text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.ms b small{font-size:13px;font-weight:500;color:var(--mute);margin-left:2px}
+.ms span{font-size:15px}
+.ms em{grid-column:2;font-style:normal;font-size:13px;color:var(--mute)}
+.ms.past{opacity:.5}
+.ms.next b{color:#e05d7b}
+.ph{display:grid;grid-template-columns:9.5em minmax(0,1fr) auto;gap:12px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line);font-size:15px}
+.ph:last-child{border-bottom:0}
+.ph time{color:var(--mute);font-size:13px;white-space:nowrap}
+.ph .pt{display:flex;flex-direction:column;gap:5px}
+.ph .pg{height:6px;border-radius:9px;background:var(--soft);overflow:hidden}
+.ph .pg span{display:block;height:100%;background:var(--blue)}
+.ph.done{color:var(--mute)}
+.ph.now{font-weight:700}
+.more{display:inline-block;margin-top:8px;font-size:14px}
+@media(max-width:600px){.ph{grid-template-columns:minmax(0,1fr) auto}.ph time{grid-column:1/-1}}
+</style>
+<style>
+.head{margin:4px 0 20px}
+.crumb{font-size:14px;color:var(--mute);margin-bottom:6px}
+.crumb a{color:var(--mute)}
+.head h1{margin:0 0 8px;font-size:clamp(28px,4vw,38px);line-height:1.15}
+.head p{margin:0;color:var(--mute)}
+.meta{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.list{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}
+.nc{display:flex;flex-direction:column;gap:8px;text-decoration:none;color:inherit}
+.nc h3{margin:0;font-size:18px}
+.nc p{margin:0;color:var(--mute);font-size:15px}
+.nc .meta{margin-top:auto}
+.doc{background:var(--card);border-radius:18px;padding:clamp(20px,3vw,36px);max-width:860px}
+.doc h2{font-size:22px;margin:28px 0 10px;color:var(--blue)}
+.doc h2:first-child{margin-top:0}
+.doc h3{font-size:18px;margin:22px 0 8px}
+.doc table{border-collapse:collapse;width:100%;font-size:15px}
+.doc th,.doc td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+.doc th{color:var(--mute);font-weight:500}
+.tw{overflow-x:auto;margin:12px 0}
+.doc code{background:var(--code);padding:1px 6px;border-radius:5px;font:14px/1.5 ui-monospace,Consolas,monospace;overflow-wrap:anywhere}
+.doc pre{position:relative;background:var(--code);border-radius:12px;padding:16px 18px;overflow-x:auto;border:1px solid var(--line)}
+.doc pre code{background:none;padding:0;overflow-wrap:normal;white-space:pre}
+.cw{position:relative;margin:12px 0}
+.cw pre{margin:0;padding-top:40px}
+.cp{position:absolute;top:8px;right:8px;z-index:1;border:1px solid var(--line);background:var(--card);color:var(--mute);border-radius:8px;padding:2px 10px;font-size:13px}
+@media(max-width:600px){.doc{padding:16px 14px;border-radius:14px}.doc pre{padding:38px 12px 12px;font-size:13px}.doc pre code{font-size:13px}.doc h2{font-size:20px}.head h1{font-size:26px}.doc table{font-size:14px}.doc th,.doc td{padding:6px 8px}.pn a{font-size:14px}}
+.doc blockquote{margin:14px 0;padding:10px 16px;border-radius:10px;background:light-dark(#fff4e8,#3a2e1f)}
+.doc blockquote p{margin:0}
+.doc ul,.doc ol{padding-left:1.4em}
+.doc li input{margin-right:6px}
+.hljs-keyword,.hljs-built_in,.hljs-selector-tag{color:light-dark(#8a4fbf,#c9a2f0)}
+.hljs-string,.hljs-attr{color:light-dark(#2f8a4c,#8fd6a6)}
+.hljs-variable,.hljs-template-variable{color:light-dark(#c4486b,#f2a7bb)}
+.hljs-number,.hljs-literal{color:light-dark(#b5651d,#f0b27a)}
+.hljs-comment{color:var(--mute);font-style:italic}
+.hljs-title,.hljs-name,.hljs-selector-class{color:light-dark(#2f6fb5,#8db5e6)}
+.pn{display:flex;justify-content:space-between;gap:12px;margin-top:22px;max-width:860px;flex-wrap:wrap}
+.pn a{background:var(--card);border-radius:12px;padding:10px 16px;text-decoration:none;font-size:15px}
+details.card{margin-bottom:14px}
+details.card summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:12px;align-items:center}
+details.card summary::-webkit-details-marker{display:none}
+details.card summary h3{margin:0;font-size:17px}
+details.card summary p{margin:2px 0 0;color:var(--mute);font-size:14px}
+details.card .doc{padding:12px 0 0;background:none}
+</style>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/marked/12.0.2/marked.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/dompurify/3.1.6/purify.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+<script>
+{
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const COL = {html:'#f4a259', css:'#5b8ac2', js:'#e9c46a', php:'#9b7fd1', mysql:'#4fae8a', project:'#f2a7bb', exam:'#ff8a65', cert:'#e05d7b', ex:'#6cc28a', web3d:'#b39ddb', start:'#ffffff'};
+const ST = {'不懂':'s0','半懂':'s1','懂了':'s2'};
+let D = null;
+let done = {};
+try { done = JSON.parse(localStorage.getItem('fsn-practice') || '{}'); } catch (e) {}
+let doneRef = null;
+const saveDone = () => {
+  try { localStorage.setItem('fsn-practice', JSON.stringify(done)); } catch (e) {}
+  if (doneRef) doneRef.set({done: {...done}}).catch(() => {});
+};
+// 打勾同步到雲端：換電腦、換瀏覽器都還在
+function applyDone() {
+  document.querySelectorAll('input[data-p]').forEach(el => { el.checked = !!done[el.dataset.p]; el.closest('.task')?.classList.toggle('done', el.checked); });
+  const chip = document.querySelector('a.chip[href="#practice"]');
+  if (chip && D) chip.lastChild.textContent = `還有 ${D.practice.filter(p => !done[p.id]).length} 個練習`;
+}
+(async () => {
+  try {
+    if (!window.claude || !window.claude.use) return;
+    const db = await window.claude.use('db'), user = await window.claude.use('user');
+    if (!db || !user) return;
+    const ref = db.collection('data/users/' + await user.id()).doc('practice');
+    let first = true;
+    ref.onSnapshot(snap => {
+      if (!snap.exists && snap.metadata && snap.metadata.fromCache) return;
+      const remote = snap.exists ? {...((snap.data() || {}).done || {})} : {};
+      if (first) {
+        first = false; doneRef = ref;
+        const merged = {...remote};
+        for (const k in done) if (done[k]) merged[k] = true;
+        const changed = Object.keys(merged).some(k => merged[k] !== remote[k]);
+        done = merged;
+        if (changed) saveDone();
+        else try { localStorage.setItem('fsn-practice', JSON.stringify(done)); } catch (e) {}
+      } else {
+        done = remote;
+        try { localStorage.setItem('fsn-practice', JSON.stringify(done)); } catch (e) {}
+      }
+      applyDone();
+    }, () => {});
+  } catch (e) {}
+})();
+const subj = id => D.subjects.find(s => s.id === id) || {name: id};
+const st = s => `<span class="st ${ST[s] || 's1'}">${esc(s)}</span>`;
+const tag = id => `<span class="tag">${esc(subj(id).name)}</span>`;
+const today = () => { const d = new Date(); return `${d.getFullYear()}.${String(d.getMonth()+1).padStart(2,'0')}.${String(d.getDate()).padStart(2,'0')}`; };
+const md = s => {
+  const html = window.marked ? marked.parse(s, {gfm: true}) : '<pre>' + esc(s) + '</pre>';
+  return window.DOMPurify ? DOMPurify.sanitize(html) : esc(s);
+};
+
+function nav(hash) {
+  const n = D.notes, e = D.errors;
+  const cnt = id => n.filter(x => x.subject === id).length;
+  const item = (h, label, c, b) => `<a class="nav${hash === h ? ' on' : ''}" href="#${h}">${c ? `<i style="--c:${c}"></i>` : ''}${esc(label)}${b !== undefined ? `<b>${b}</b>` : ''}</a>`;
+  let out = item('home', '主頁') + item('bydate', '依日期看筆記', '', D.notes.filter(x => x.lesson).length);
+  for (const g of [...new Set(D.subjects.map(s => s.group))]) {
+    out += `<div class="grp">${g}</div>`;
+    for (const s of D.subjects.filter(s => s.group === g)) out += item('s-' + s.id, s.name, COL[s.id], cnt(s.id));
+  }
+  out += `<div class="grp">整理</div>` + item('errors', '錯誤筆記', '#f2a7bb', e.length);
+  $('#navlist').innerHTML = out;
+  $('#upd').textContent = '最後更新 ' + D.updated;
+}
+
+function ymd(str) { const [y, m, d] = String(str).split('-').map(Number); return new Date(y, m - 1, d); }
+function daysTo(str) { const t = new Date(); const base = new Date(t.getFullYear(), t.getMonth(), t.getDate()); return Math.round((ymd(str) - base) / 86400000); }
+const mdate = str => { const x = ymd(str); return `${x.getMonth() + 1}/${x.getDate()}`; };
+
+function home() {
+  const n = D.notes;
+  const ms = D.milestones || [], phases = D.phases || [];
+  const next = ms.find(m => daysTo(m.date) >= 0);
+  const countChip = next ? `<a class="chip" href="${esc(next.link || '#home')}" style="--c:#e05d7b"><i></i>${esc(next.label)}${daysTo(next.date) === 0 ? '就是今天，加油！' : ` 還有 ${daysTo(next.date)} 天`}</a>` : '';
+  const msList = ms.map(m => { const dd = daysTo(m.date); const cls = dd < 0 ? ' past' : (m === next ? ' next' : '');
+    return `<a class="ms${cls}" href="${esc(m.link || '#home')}"><b>${dd < 0 ? '—' : dd}${dd < 0 ? '' : '<small>天</small>'}</b><span>${esc(m.label)}</span><em>${esc(m.date.replaceAll('-', '/'))}${dd < 0 ? '・已經過了' : ''}</em></a>`; }).join('');
+  const phList = phases.map(p => { const a = daysTo(p.from), b = daysTo(p.to);
+    const state = b < 0 ? 'done' : (a <= 0 ? 'now' : '');
+    const total = (ymd(p.to) - ymd(p.from)) / 86400000 + 1, pass = Math.min(total, Math.max(0, -a + 1));
+    return `<div class="ph ${state}"><time>${mdate(p.from)}～${mdate(p.to)}</time><div class="pt"><span>${esc(p.title)}</span>${state === 'now' ? `<div class="pg"><span style="width:${(pass / total * 100).toFixed(0)}%"></span></div>` : ''}</div><span class="st ${state === 'done' ? 's2' : state === 'now' ? 's1' : 's0'}">${state === 'done' ? '完成' : state === 'now' ? '進行中' : '還沒到'}</span></div>`; }).join('');
+  const todo = n.filter(x => x.status !== '懂了').sort((a, b) => (a.status === '不懂' ? 0 : 1) - (b.status === '不懂' ? 0 : 1));
+  const left = D.practice.filter(p => !done[p.id]).length;
+  const bars = D.subjects.filter(s => s.id !== 'start').map(s => {
+    const ns = n.filter(x => x.subject === s.id), t = ns.length || 1;
+    const k = st => ns.filter(x => x.status === st).length;
+    return `<a class="bar" href="#s-${s.id}"><span>${esc(s.name)}</span><span class="track">
+      <span style="width:${k('懂了')/t*100}%;background:#6cc28a"></span><span style="width:${k('半懂')/t*100}%;background:#f0cf7a"></span><span style="width:${k('不懂')/t*100}%;background:#f2a7bb"></span></span><small>${k('懂了')}/${ns.length}</small></a>`;
+  }).join('');
+  const recent = [...n].sort((a, b) => b.date.localeCompare(a.date)).slice(0, 5);
+  return `
+  <section class="hero"><h1>今天也一步一步來</h1><p>${today()}・全端網頁課程筆記・共 ${n.length} 篇</p>
+   <div class="chips">${countChip}${D.notes.some(n => n.id === 'start-1') ? '<a class="chip" href="#n-start-1" style="--c:#4f7fb8"><i></i>學習路線：從這裡開始</a>' : ''}<a class="chip" href="#bydate" style="--c:#8fb1da"><i></i>依日期看筆記</a><a class="chip" href="#todo" style="--c:#f2a7bb"><i></i>有 ${todo.length} 篇還沒搞懂</a><a class="chip" href="#practice" style="--c:#8db5e6"><i></i>還有 ${left} 個練習</a><a class="chip" href="#errors" style="--c:#f0cf7a"><i></i>${D.errors.length} 則錯誤筆記</a>${D.subjects.some(s => s.id === 'exam') ? '<a class="chip" href="#s-exam" style="--c:#ff8a65"><i></i>丙級期中考</a>' : ''}${D.subjects.some(s => s.id === 'cert') ? '<a class="chip" href="#s-cert" style="--c:#e05d7b"><i></i>乙級證照</a>' : ''}</div></section>
+  <div class="grid">
+   ${ms.length ? `<section class="card w2"><h2>重要日子</h2>${msList}</section>` : ''}
+   ${phases.length ? `<section class="card w4"><h2>課程時間軸</h2>${phList}<a class="more" href="#n-start-2">看每個階段要準備什麼 →</a></section>` : ''}
+   <section class="card w2" id="practice"><h2>${esc(D.practiceTitle || '本週練習')}</h2>${D.practice.map(p => `<label class="task${done[p.id] ? ' done' : ''}"><input type="checkbox" data-p="${esc(p.id)}"${done[p.id] ? ' checked' : ''}><span>${esc(p.text)}</span></label>`).join('')}${D.practiceLink ? `<a class="more" href="${esc(D.practiceLink)}">看完整計畫 →</a>` : ''}</section>
+   <section class="card w4" id="todo"><h2>還沒搞懂的筆記</h2>${todo.length ? todo.slice(0, 7).map(x => `<a class="row" href="#n-${x.id}">${tag(x.subject)}<span class="t">${esc(x.title)}</span>${st(x.status)}</a>`).join('') : '<p class="empty">全部都懂了，太棒了！</p>'}</section>
+   <section class="card w2"><h2>各科進度</h2>${bars}<div class="legend"><span><i style="background:#6cc28a"></i>懂了</span><span><i style="background:#f0cf7a"></i>半懂</span><span><i style="background:#f2a7bb"></i>不懂</span></div></section>
+   <section class="card w2"><h2>最近的筆記</h2>${recent.map(x => `<a class="mini" href="#n-${x.id}"><span class="t">${esc(x.title)}</span><em>${esc(subj(x.subject).name)}</em></a>`).join('')}</section>
+   <section class="card w2"><h2>錯誤筆記</h2>${D.errors.slice(0, 5).map(x => `<a class="mini" href="#errors"><span class="t">${esc(x.title)}</span><em>${esc(subj(x.subject).name)}</em></a>`).join('') || '<p class="empty">還沒有錯誤筆記</p>'}</section>
+   <section class="card w4 how"><h2>怎麼新增筆記</h2><ol>
+    <li>在跟 Claude 的對話裡貼上老師的程式碼、上課重點或截圖</li>
+    <li>說 <q>加進全端筆記</q>，Claude 會整理成新的一篇，放進對應的科目</li>
+    <li>看懂了就說 <q>把「表單 form 與 name」改成懂了</q>，進度條會跟著更新</li>
+    <li>遇到錯誤訊息解決了，說 <q>記到錯誤筆記</q></li></ol></section>
+   <section class="card w2"><h2>常用連結</h2><div class="pills">${D.links.map(l => `<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.name)}</a>`).join('')}</div></section>
+  </div>`;
+}
+
+let dateAsc = false;
+function bydate() {
+  const wk = ['日', '一', '二', '三', '四', '五', '六'];
+  const ls = D.notes.filter(x => x.lesson).sort((a, b) => dateAsc ? a.date.localeCompare(b.date) : b.date.localeCompare(a.date));
+  const others = D.notes.filter(x => !x.lesson);
+  let html = '', curMonth = '', curDay = '';
+  for (const x of ls) {
+    const dt = ymd(x.date), month = `${dt.getFullYear()} 年 ${dt.getMonth() + 1} 月`;
+    if (month !== curMonth) { if (curDay) html += '</section>'; curDay = ''; html += `<h2 class="mon">${month}</h2>`; curMonth = month; }
+    if (x.date !== curDay) {
+      if (curDay) html += '</section>';
+      const n = ls.filter(y => y.date === x.date).length;
+      html += `<section class="card day"><h3>${dt.getMonth() + 1}/${dt.getDate()}（${wk[dt.getDay()]}）<small>${n} 篇${x.approx ? '・日期是推算的' : ''}</small></h3>`;
+      curDay = x.date;
+    }
+    html += `<a class="row" href="#n-${x.id}">${tag(x.subject)}<span class="t">${esc(x.title)}</span>${st(x.status)}</a>`;
+  }
+  if (curDay) html += '</section>';
+  return `<div class="head"><div class="crumb"><a href="#home">主頁</a></div><h1>依日期看筆記</h1><p>${ls.length} 篇上課筆記，照上課日期排。<button class="sortbtn" id="sortbtn" type="button">${dateAsc ? '改成新的在上面' : '改成舊的在上面'}</button></p></div>
+  ${html || '<p class="empty">還沒有上課筆記</p>'}
+  <h2 class="mon">沒有上課日期的整理筆記</h2>
+  <section class="card day"><p class="empty" style="padding-top:0">學習路線、跨好幾堂課的整理版、考試準備。</p>${others.map(x => `<a class="row" href="#n-${x.id}">${tag(x.subject)}<span class="t">${esc(x.title)}</span>${st(x.status)}</a>`).join('')}</section>`;
+}
+
+function subject(id) {
+  const s = subj(id), ns = D.notes.filter(x => x.subject === id);
+  return `<div class="head"><div class="crumb"><a href="#home">主頁</a> / ${esc(s.group)}</div><h1>${esc(s.name)}</h1><p>${esc(s.desc)}・${ns.length} 篇</p></div>
+  <div class="list">${ns.map(x => `<a class="card nc" href="#n-${x.id}"><h3>${esc(x.title)}</h3><p>${esc(x.summary)}</p><div class="meta">${st(x.status)}<span style="color:var(--mute);font-size:13px">${esc(x.date)}</span></div></a>`).join('') || '<p class="empty">這科還沒有筆記</p>'}</div>`;
+}
+
+function note(id) {
+  const x = D.notes.find(n => n.id === id);
+  if (!x) return `<div class="head"><h1>找不到這篇筆記</h1><p><a href="#home">回主頁</a></p></div>`;
+  const sib = D.notes.filter(n => n.subject === x.subject), i = sib.indexOf(x);
+  const p = sib[i - 1], nx = sib[i + 1];
+  return `<div class="head"><div class="crumb"><a href="#home">主頁</a> / <a href="#s-${x.subject}">${esc(subj(x.subject).name)}</a></div><h1>${esc(x.title)}</h1><div class="meta">${st(x.status)}<span style="color:var(--mute);font-size:14px">${esc(x.date)}</span></div></div>
+  <article class="doc">${md(x.body)}</article>
+  <div class="pn">${p ? `<a href="#n-${p.id}">← ${esc(p.title)}</a>` : '<span></span>'}${nx ? `<a href="#n-${nx.id}">${esc(nx.title)} →</a>` : ''}</div>`;
+}
+
+function errors() {
+  return `<div class="head"><div class="crumb"><a href="#home">主頁</a></div><h1>錯誤筆記</h1><p>遇過的錯誤訊息和解法，點開看完整說明</p></div>
+  ${D.errors.map(x => `<details class="card"><summary><div><h3>${esc(x.title)}</h3><p>${esc(x.solution)}</p></div>${tag(x.subject)}</summary><div class="doc">${md(x.body)}</div></details>`).join('')}`;
+}
+
+function search(q) {
+  const k = q.toLowerCase();
+  const hit = D.notes.filter(x => (x.title + x.summary + x.body).toLowerCase().includes(k));
+  return `<div class="head"><h1>搜尋「${esc(q)}」</h1><p>找到 ${hit.length} 篇</p></div>
+  <div class="list">${hit.map(x => `<a class="card nc" href="#n-${x.id}"><h3>${esc(x.title)}</h3><p>${esc(x.summary)}</p><div class="meta">${tag(x.subject)}${st(x.status)}</div></a>`).join('') || '<p class="empty">沒有符合的筆記</p>'}</div>`;
+}
+
+function enhance() {
+  // 不是站內 #連結的（外部網站、PDF）都開新分頁
+  document.querySelectorAll('.doc a[href]').forEach(a => { if (!a.getAttribute('href').startsWith('#')) { a.target = '_blank'; a.rel = 'noopener'; } });
+  // 點圖片 → 開大圖
+  document.querySelectorAll('.doc img').forEach(img => { if (!img.closest('a')) { const a = document.createElement('a'); a.href = img.getAttribute('src'); a.target = '_blank'; img.before(a); a.append(img); } });
+  document.querySelectorAll('.doc table').forEach(t => { if (!t.parentElement.classList.contains('tw')) { const w = document.createElement('div'); w.className = 'tw'; t.before(w); w.append(t); } });
+  document.querySelectorAll('.doc pre').forEach(pre => {
+    const c = pre.querySelector('code');
+    if (c && window.hljs) { try { hljs.highlightElement(c); } catch (e) {} }
+    if (pre.parentElement.classList.contains('cw')) return;
+    const w = document.createElement('div'); w.className = 'cw'; pre.before(w); w.append(pre);
+    const b = document.createElement('button'); b.className = 'cp'; b.type = 'button'; b.textContent = '複製';
+    b.addEventListener('click', () => { navigator.clipboard.writeText(c ? c.textContent : pre.textContent).then(() => { b.textContent = '已複製'; setTimeout(() => b.textContent = '複製', 1500); }, () => { b.textContent = '請手動選取'; }); });
+    w.append(b);
+  });
+}
+
+function render() {
+  if (!D) return;
+  const q = $('#q').value.trim();
+  let h = (location.hash || '#home').slice(1);
+  const anchor = ['todo', 'practice'].includes(h) ? h : null;
+  if (anchor) h = 'home';
+  nav(h);
+  let html;
+  if (q) html = search(q);
+  else if (h.startsWith('n-')) html = note(h.slice(2));
+  else if (h.startsWith('s-')) html = subject(h.slice(2));
+  else if (h === 'errors') html = errors();
+  else if (h === 'bydate') html = bydate();
+  else html = home();
+  $('#main').innerHTML = html;
+  enhance();
+  if (anchor) document.getElementById(anchor)?.scrollIntoView();
+  else if (!q) window.scrollTo(0, 0);
+}
+
+$('#main').addEventListener('change', e => {
+  const id = e.target.dataset && e.target.dataset.p;
+  if (!id) return;
+  done[id] = e.target.checked; saveDone();
+  e.target.closest('.task').classList.toggle('done', e.target.checked);
+  const chip = document.querySelector('a.chip[href="#practice"]');
+  if (chip) chip.lastChild.textContent = `還有 ${D.practice.filter(p => !done[p.id]).length} 個練習`;
+});
+$('#main').addEventListener('click', e => { if (e.target.id === 'sortbtn') { dateAsc = !dateAsc; render(); } });
+$('#q').addEventListener('input', render);
+window.addEventListener('hashchange', () => { $('#q').value = ''; render(); });
+
+(window.NOTES_DATA ? Promise.resolve(window.NOTES_DATA) : fetch('notes.json').then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }))
+  .then(d => { D = d; render(); })
+  .catch(err => { $('#main').innerHTML = `<p>筆記資料讀取失敗（${esc(err.message)}），請重新整理頁面。</p>`; });
+}
+</script>
+</body>
+</html>
